@@ -6,7 +6,11 @@
     <div class="bookInformations">
         <a href="{{ .RelPermalink }}">
             <h1>{{ .Title }}</h1>
-            <p>{{ .Params.preview }}</p>
+            {{ if .Params.onGoing }}
+                <p>{{ .Params.lastUpdateTextPreview }}</p>
+            {{ else }}
+                <p>{{ .Params.preview }}</p>
+            {{ end }}
         </a>
         {{ if eq .Params.midia "book" }}
             {{- partial "metadata/library/libraryBookMetadataPreview.html" . -}}
@@ -14,6 +18,8 @@
             {{- partial "metadata/library/libraryBookMetadataPreview.html" . -}}
         {{ else if eq .Params.midia "movie" }}
             {{- partial "metadata/library/libraryMovieMetadataPreview.html" . -}}
+        {{ else if eq .Params.midia "game" }}
+            {{- partial "metadata/library/libraryGameMetadataPreview.html" . -}}
         {{ end }}
     </div>
 </div>

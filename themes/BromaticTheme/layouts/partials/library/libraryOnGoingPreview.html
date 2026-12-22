@@ -1,0 +1,21 @@
+<div class="midiaPreview">
+    <a href="{{ .RelPermalink }}">
+        {{ $midiaCover := resources.Get (.Params.midiaCover | default "") }}
+        <img class="midiaCover" src="{{ $midiaCover.RelPermalink }}" alt="Capa {{ $.Title }}">
+    </a>
+    <div class="bookInformations">
+        <a href="{{ .RelPermalink }}">
+            <h1>{{ .Title }}</h1>
+            <p>{{ .Params.preview }}</p>
+        </a>
+        {{ if eq .Params.midia "book" }}
+            {{- partial "metadata/library/libraryBookMetadataPreview.html" . -}}
+        {{ else if eq .Params.midia "tales" }}
+            {{- partial "metadata/library/libraryBookMetadataPreview.html" . -}}
+        {{ else if eq .Params.midia "movie" }}
+            {{- partial "metadata/library/libraryMovieMetadataPreview.html" . -}}
+        {{ else if eq .Params.midia "game" }}
+            {{- partial "metadata/library/libraryGameMetadataPreview.html" . -}}
+        {{ end }}
+    </div>
+</div>

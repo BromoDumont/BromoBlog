@@ -1,0 +1,27 @@
+<div class="midiaMetadataPreview">
+    <div>
+        <p class="paramInfo">Diretor(a):</p> <p>{{ .Params.director }}</p>
+        <hr>
+        <p class="paramInfo">Lançamento: </p> <p>{{ time.Format "Mon 02/January/06" .Params.initialRelease }}</p>
+    </div>
+    {{ if .Params.onGoing }}
+        <div>
+            <p class="paramInfo">País: </p> <p>{{ .Params.country }}</p>
+            <hr>
+            <p class="paramInfo">Desenvolvedora: </p> <p>{{ .Params.studio }}</p>
+        </div>
+        <div>
+            <p class="paramInfo">Última atualização: </p> <p>{{ time.Format "Mon 02/January/06" .Params.lastUpdate }}</p>
+        </div>
+    {{ else }}
+        <div>
+            <p class="paramInfo">País: </p> <p>{{ .Params.country }}</p>
+            <hr>
+            <p class="paramInfo">Desenvolvedora: </p> <p>{{ .Params.studio }}</p>
+        </div>
+        <div>
+            <p class="paramInfo">Data de finalização: </p> <p>{{ time.Format "Mon 02/January/06" .Params.finalizingDate }}</p>
+        </div>
+    {{ end }}
+    
+</div>

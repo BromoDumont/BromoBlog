@@ -6,12 +6,22 @@
 
 {{ define "main" }}
 <main>
-    <div class="libraryIndex">
-        {{ $pages := sort .Pages "Params.finalizingDate" "desc" }}
-        {{ range (.Paginate $pages).Pages }}
-            {{- partial "library/libraryPreview.html" . -}}
-        {{ end }}
+    <div class="contentRow">
+        <div class="libraryIndex">
+            {{ $libraryIndexPages := where .Pages "Params.onGoing" "!=" true}}
+            {{ $libraryIndexPages = sort $libraryIndexPages "Params.finalizingDate" "desc" }}
+            {{ range (.Paginate $libraryIndexPages).Pages }}
+                {{- partial "library/libraryPreview.html" . -}}
+            {{ end }}
+        </div>
+        <div class="onGoing">
+            {{ $onGoingPages := where .Pages "Params.onGoing" "=" true}}
+            {{ $onGoingPages = sort $onGoingPages "Params.lastUpdate" "desc" }}
+            {{ range $onGoingPages }}
+                {{- partial "library/libraryPreview.html" . -}}
+            {{ end }}
+        </div>
     </div>
-    {{- partial "paginationButtons.html" . -}}
+{{- partial "paginationButtons.html" . -}}
 </main>
 {{ end }}

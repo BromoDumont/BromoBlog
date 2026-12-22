@@ -1,54 +1,77 @@
 {{ define "head" }} 
     {{- partial "heads/homeHead.html" -}}
     {{- $extraCss1 := resources.Get "styles/1420MHz.css" -}}
+    {{- $extraCss2 := resources.Get "styles/library.css" -}}
     <link rel="stylesheet" href="{{ $extraCss1.RelPermalink }}">
+    <link rel="stylesheet" href="{{ $extraCss2.RelPermalink }}">
 {{ end }}
 
 {{ define "main" }}
 <main>
-    <div class="profile">
-        {{ $pictureProfile := resources.Get "imgs/permanent/Bromo_Profile_Picture.jpg" }}
-        <img src="{{ $pictureProfile.RelPermalink }}" alt="Picture Profile" class="profilePicture">
-        <p>Eae, eu sou o <b>Bromo Dumont</b> e entre as coisa que faço por tesão estão: desenvolvimento de jogos, fotografia, pesquisar sobre o baixo nível das coisas e me perder na curiosidade.</p>
-        <p>Resolvi fazer esse site para poder ter uma maneira simples de acessar e compartilhar algumas coisas que faço, um drama que já me ocorreu algumas vezes foi querer mostrar algo para outras pessoas e não ter uma maneira menos burocrática que o envio de um link para acesso a alguma plataforma de armazenamento em nuvem.</p>
-    </div>
+    <div class="ContentRow">
+        <div class="profile">
+            {{ $pictureProfile := resources.Get "imgs/permanent/Bromo_Profile_Picture.jpg" }}
+            <img src="{{ $pictureProfile.RelPermalink }}" alt="Picture Profile" class="profilePicture">
+            <p>Eae, eu sou o <b>Bromo Dumont</b> e entre as coisa que faço por tesão estão: desenvolvimento de jogos, fotografia, pesquisar sobre o baixo nível das coisas e me perder na curiosidade.</p>
+            <p>Resolvi fazer esse site para poder ter uma maneira simples de acessar e compartilhar algumas coisas que faço, um drama que já me ocorreu algumas vezes foi querer mostrar algo para outras pessoas e não ter uma maneira menos burocrática que o envio de um link para acesso a alguma plataforma de armazenamento em nuvem.</p>
+        </div>
 
-    <hr>
+        <hr>
 
-    <div class="lastJournalins">
-        {{ $journalingPages := where site.RegularPages "Section" "in" (slice "journaling" "studynotes") }}
-        {{ $journalingPages = sort $journalingPages "Date" "desc" }}
-        {{ range first 8 $journalingPages }}
-            {{- partial "pagePreviews/articlePreview.html" . -}}
-        {{ end }}
-    </div>
-
-    <hr>
-
-    <div class="rightColumn">
-        <div class="libraryPreviewIndex">
-            {{ $libraryMidia := where site.RegularPages "Section" "in" (slice "library") }}
-            {{ $libraryMidia = sort $libraryMidia "Params.finalizingDate" "desc" }}
-            {{ range first 1 $libraryMidia}}
-                {{- partial "library/libraryHomePreview.html" . -}}
+        <div class="lastJournalins">
+            {{ $journalingPages := where site.RegularPages "Section" "in" (slice "journaling" "studynotes") }}
+            {{ $journalingPages = sort $journalingPages "Date" "desc" }}
+            {{ range first 8 $journalingPages }}
+                {{- partial "pagePreviews/articlePreview.html" . -}}
             {{ end }}
         </div>
 
-        <h2>Parvus</h2>
-        {{ $parvus := where site.RegularPages "Section" "in" (slice "parvus") }}
-        {{ $parvus = sort $parvus "Date" "desc" }}
-        {{ range first 1 $parvus }}
-        {{- partial "homeContent/parvusHome.html" . -}}
-        {{ end }}
-        
-        <h2>Change Logs</h2>
-        <div class="lastChangeLogs">
-            {{ $changeLogPages := where site.RegularPages "Section" "in" (slice "changelogs") }}
-            {{ $changeLogPages = sort $changeLogPages "Date" "desc" }}
-            {{ range first 8 $changeLogPages }}
-                {{- partial "homeContent/changeLogHome.html" . -}}
+        <hr>
+
+        <div class="rightColumn">
+            <div class="libraryPreviewIndex">
+                {{ $libraryMidia := where (where site.RegularPages "Section" "in" (slice "library")) "Params.onGoing" "!=" true }}
+                {{ $libraryMidia = sort $libraryMidia "Params.finalizingDate" "desc" }}
+                {{ range first 1 $libraryMidia}}
+                    {{- partial "library/libraryHomePreview.html" . -}}
+                {{ end }}
+            </div>
+
+            <h2>Parvus</h2>
+            {{ $parvus := where site.RegularPages "Section" "in" (slice "parvus") }}
+            {{ $parvus = sort $parvus "Date" "desc" }}
+            {{ range first 1 $parvus }}
+            {{- partial "homeContent/parvusHome.html" . -}}
             {{ end }}
+
+            <h2>Change Logs</h2>
+            <div class="lastChangeLogs">
+                {{ $changeLogPages := where site.RegularPages "Section" "in" (slice "changelogs") }}
+                {{ $changeLogPages = sort $changeLogPages "Date" "desc" }}
+                {{ range first 8 $changeLogPages }}
+                    {{- partial "homeContent/changeLogHome.html" . -}}
+                {{ end }}
+            </div>
         </div>
+    </div>
+    <div class="ContentRow">
+        {{ $libraryMidia := where (where site.RegularPages "Section" "in" (slice "library")) "Params.onGoing" "=" true }}
+        {{ $libraryMidia = sort $libraryMidia "Params.finalizingDate" "desc" }}
+        {{ range first 1 $libraryMidia}}
+            {{- partial "library/libraryPreview.html" . -}}
+        {{ end }}
+
+        <figure class="galleryRow" style="--max-height: 350px">
+            {{ $bottonImg := resources.Get "imgs/artworks/Photography/Geral/_MG_4203.jpg" }}
+            <div style="--width: {{ $bottonImg.Width }}; --height: {{ $bottonImg.Height }}; max-height: var(--max-height);">
+                <img
+                    class="lightbox-img"
+                    src="{{ $bottonImg.RelPermalink }}"
+                    alt="Vish"
+                    loading="lazy"
+                    style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+        </figure>
     </div>
 </main>
 {{ end }}

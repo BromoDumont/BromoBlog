@@ -25,6 +25,8 @@ body{
 main{
     padding: 0px 25px 50px;
     display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 hr{
@@ -153,6 +155,12 @@ footer p{
     text-indent: 0;
 }
 
+/* Content Row */
+.ContentRow{
+    display: flex;
+    margin: 0px 0px 32px 0px;
+}
+
 /* Profile */
 .profile{
     min-width: 270px;
@@ -180,7 +188,7 @@ footer p{
     max-width: 750px;
     height: 650px;
     margin: 0px auto 0px auto;
-    padding: 0px 15px 0px 0px;
+    padding: 0px 32px;
     overflow: scroll;
 }
 
@@ -215,6 +223,11 @@ footer p{
     max-width: 75px;
     border-radius: 5px;
     margin: 0px 15px 0px 0px;
+}
+
+/* Botton Photo */
+.galleryRow{
+    margin: 0px 32px !important;
 }
 
 /* Pagination Buttons */
@@ -281,6 +294,10 @@ footer p{
 
     header > nav > a:hover{
         font-weight: 700;
+    }
+
+    .ContentRow{
+        flex-direction: column;
     }
 
     /* Profile */
